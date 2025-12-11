@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div class="perfil">
+    <!-- CORREÇÃO: Verificar se a foto existe, senão usar default -->
+    {% if foto and foto != 'default.png' %}
+        <img src="../static/uploads/{{foto}}" class="foto-perfil" alt="Foto de perfil">
+    {% else %}
+        <img src="../static/uploads/default.png" class="foto-perfil" alt="Foto de perfil padrão">
+    {% endif %}
+    
+    <h2>Olá, {{ nome }}!</h2>
+    <hr>
+    <h3>Alterar dados:</h3>
+
+    <form action="/perfil" method="POST" enctype="multipart/form-data">
+        <label>Nome do usuário:</label>
+        <input type="text" id="nome" name="nome" value="{{ nome }}" required>
+        <label>User: </label>
+        <input type="text" id="user" name="user" value="{{ user }}" required>
+        <label>Foto de perfil:</label>
+        <input type="file" name="foto" accept=".jpg, .jpeg, .png, .webp">
+        <small>Formatos aceitos: JPG, JPEG, PNG, WEBP</small>
+        <div class="form-buttons">
+            <a href="/usuario/novasenha"><button type="button">Alterar Senha</button></a>
+            <button type="submit">Salvar Alterações</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

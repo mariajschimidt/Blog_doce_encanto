@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div id="login">
+    <div class="login-container">
+        <div class="form-section">
+            <form class="form-login" action="/login" method="POST">
+                <h2>Login</h2>
+                <input type="text" name="user" placeholder="Usuário" required>
+                <input type="password" name="senha" placeholder="Senha" required>
+                <button type="submit">Acessar</button>
+                <p>Não tem cadastro? <a href="/cadastro">Faça seu cadastro!</a></p>
+                
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="mensagem">
+                            {% for message in messages %}
+                                <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+            </form>
+        </div>
+        <div class="image-section">
+            <img src="../static/img/img-login.jpg" alt="Doce Encanto">
+        </div>
+    </div>
+</div>
+
+<style>
+.mensagem {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(242, 61, 61, 0.1);
+    border: 1px solid #F23D3D;
+    border-radius: 8px;
+    color: #D91807;
+    text-align: center;
+    font-size: 0.9rem;
+}
+</style>
+
+{% endblock %}

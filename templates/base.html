@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doce Encanto</title>
+    <link rel="stylesheet" href="../static/style.css" />
+    <script src="https://kit.fontawesome.com/9cd0a2cc37.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+    <div class="logo flex align-center">    
+         <h1>Doce</h1>
+        <img src="../static/img/Logo-blog-Photoroom.png" />
+        <h1>Encanto</h1>
+    </div>
+    <nav>
+        {% if session %}
+            {% if 'usuario' in session or 'admin' in session %}
+                <a href="/"><button>Home</button></a>
+                {% if 'admin' in session %}
+                <a href="/dashboard"><button>Dashboard</button></a>        
+                {% endif %}
+            {% endif %}
+            <a href="/perfil"><button>Perfil</button></a>
+            <a href="/logout"><button>Logout</button></a>
+        {% else %}
+            <a href="/login"><button>Login</button></a>
+        {% endif %}
+    </nav>
+  
+</header>
+<main>
+    {% block conteudo %}{% endblock %}
+</main>
+<footer>
+    <div class="footer-simple-content">
+        <p>Doce Encanto. Todos os direitos reservados. | Feito com Flask.</p>
+        
+        <div class="social-icons-footer">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

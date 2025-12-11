@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+    
+    <div class="inicio">
+        <div class="col-esquerda">
+    <section class="sobre-blog-info">
+        <h3 class="coluna-titulo">Doce Encanto</h3>
+        <img src="../static/img/Logo-blog-Photoroom.png" alt="Logo do Blog">
+        <p>Seu espaço para contos, crônicas e a doçura das memórias, com um toque vintage e aconchegante.</p>
+        <a href="#" style="font-size: 0.9rem; color: #8C0707; text-decoration: none;">Leia mais sobre nós...</a>
+    </section>
+
+    <section>
+        <h3 class="coluna-titulo">Categorias</h3>
+        <ul class="coluna-lista">
+            <li><a href="#">Viagens Antigas 🚂</a></li>
+            <li><a href="#">Receitas da Vovó 🍪</a></li>
+            <li><a href="#">Crônicas Diárias 📝</a></li>
+            <li><a href="#">Dicas de Leitura 📖</a></li>
+            <li><a href="#">Memórias 📸</a></li>
+        </ul>
+    </section>
+
+</div>
+        <div class="col-centro">
+             {% if 'usuario' in session  %}
+             
+            <div class="form-post">
+                <form action="{{ '/editarpost/'+ post.idPost|string if post else'/novopost' }}" method="POST">
+                <div class="img_boasvindas">
+                    <img src="../static/uploads/{{ session['foto'] }}" class="foto-usuario">
+                    <p>Olá, {{ session['usuario'] }}! O que gostaria de postar hoje?</p>
+                </div>
+                    <input type="text" name="titulo" placeholder="Título da postagem" value="{{ post.titulo if post else '' }}" required>
+                    <textarea name="conteudo" placeholder="Escreva aqui..." required>{{ post.conteudo if post else '' }}</textarea>
+                    <button type="submit">{{ 'Salvar alterações' if post else 'Postar' }}</button>
+                </form>
+                {% with msg = get_flashed_messages()|first %}
+        {% if msg %}
+        <p class="mensagem">{{ msg }}</p>
+        {% endif %}
+    {% endwith %}
+            </div>
+            {% endif %}
+
+            <div class="feed">
+                {% if not postagens %}
+                    <p>Ainda não temos posts! Volte mais tarde.</p>
+                {% else %}
+                {% for post in postagens %}
+                <div class="post">
+                    <div class="post-header">
+                        <div class="post_headerimg">
+                            <img src="../static/uploads/{{ post.foto }}" class="post-foto-user">
+                            <p>{{ post.username }} disse: </p>
+                        </div>
+                        <P>{{ post.dataPost.strftime("%d/%m/%y - %h:%m") }}</P>
+                    </div>
+                    <div class="post-content">
+                        <div class="titulo-post">
+                            <p>{{ post.titulo }}</p>
+                        </div>
+                        <div class="conteudo-post">
+                            <p>{{ post.conteudo }}</p>
+                        </div>
+                    </div>
+                     {% if (post.idUser|string) == (session.get('idUser')|string) or 'admin' in session %}
+                    <div class="post-button">
+                        <a href="/editarpost/{{ post.idPost }}"><i class="fa-solid fa-pencil"></i></a>
+                        <a href="/excluirpost/{{ post.idPost }}" onclick="return confirm('Confirma a exclusão?')"><i class="fa-solid fa-trash"></i></a>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+     <div class="col-direita">
+    
+    <section>
+        <h3 class="coluna-titulo">A Doçura do Dia</h3>
+        
+        <div class="menu-receitas">
+            
+            <a href="/categoria/receitas-de-bolo" class="receita-item">
+                <img src="../static/img/bololaranja.jpg" alt="Fatia de Bolo de Laranja e Iogurte">
+                <div class="receita-overlay">
+                    <h4>Bolos Clássicos 🍰</h4>
+                </div>
+            </a>
+            
+            <a href="/post/pudim-perfeito" class="receita-item">
+                <img src="../static/img/pudim.jpg" alt="Pudim de Leite Condensado com Calda">
+                <div class="receita-overlay">
+                    <h4>Pudim Perfeito 🍮</h4>
+                </div>
+            </a>
+            
+            <a href="/categoria/bebidas" class="receita-item">
+                <img src="../static/img/chás.jpg" alt="Xícara de Chá Quente e Biscoitos">
+                <div class="receita-overlay">
+                    <h4>Chás e Biscoitos ☕</h4>
+                </div>
+            </a>
+
+            <a href="/post/biscoitos-caseiros" class="receita-item">
+                <img src="../static/img/biscoito.jpg" alt="Biscoitos de Gengibre Caseiros">
+                <div class="receita-overlay">
+                    <h4>Biscoitos Caseiros 🍪</h4>
+                </div>
+            </a>
+
+            <a href="/post/Doces-Gelados" class="receita-item">
+                <img src="../static/img/gelado.jpg" alt="Biscoitos de Gengibre Caseiros">
+                <div class="receita-overlay">
+                    <h4>Doces Gelados 🍨</h4>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+    
+</div>
+    </div>
+
+{% endblock %}

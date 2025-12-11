@@ -1,0 +1,965 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Ribeye&display=swap');
+/* #D0BE96 (Bege/Dourado Claro)
+#96A61C (Verde Azeitona - Não Usado)
+#EAEFD8 (Creme/Branco)
+#D91807 (Vermelho Brilhante)
+#8C0707 (Vinho/Vermelho Escuro Principal) 
+*/
+/* DOC CSS PROJETO BLOG */ 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 80vh;
+    font-family: 'Raleway', sans-serif; /* Adicionado fallback genérico */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Alterado de 'hidden' para 'hidden' por segurança, mas o 'body' deve ser 'auto' se o conteúdo for grande */
+    background-color: #F2EFDF;
+}
+
+header{
+    height: 15vh;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    background: linear-gradient(to right, #AABFA4, #91a89d);
+}
+
+header .logo{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair', cursive;
+    font-size: 2.5rem;
+    position: relative;
+    text-align: center;
+    margin-left: 85px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: absolute;
+    right: 50px;
+}
+
+header img {
+    width: 250px;
+    height: 250px;
+    margin: 0 10px;
+}
+
+header nav button {
+    background: linear-gradient(135deg, #F2A88D, #f26868); /* Corrigido para a variável correta */
+    color: #ffffff; /* Cor do texto ajustada para o vinho */
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+header nav button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+main{
+    flex: 1;
+    min-height: 80vh;
+}
+
+.inicio{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.col-centro {
+    width: 50%;
+    min-width: 300px;
+    height: 80vh; /* Altura fixa */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-y: auto; /* Scroll para conteúdo que transborda */
+    padding: 30px;
+    gap: 20px;
+}
+/* Scroll invisível */
+.col-centro::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+.col-centro {
+    scrollbar-width: none;
+}
+
+/* Formulário de adicionar post */
+.form-post {
+    width: 100%;
+    max-width: 600px;
+    padding: 25px;
+    background: linear-gradient(145deg, #e4e0cb, #d7d2bb);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 2px solid #d7d2bb;
+}
+
+.form-post input,
+.form-post textarea {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #F2A88D;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.img_boasvindas {
+    display: flex;
+    gap: 15px;
+}
+
+.img_boasvindas p{
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.form-post input:focus,
+.form-post textarea:focus {
+    border-color: #F2A88D; /* Corrigido para cor do tema */
+    box-shadow: 0 0 8px #f26868;
+}
+
+.form-post button {
+    background: linear-gradient(135deg, #F2A88D, #f26868);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    margin-top: 15px;
+}
+
+.form-post button:hover {
+    background: linear-gradient(135deg, #f26868, #F2A88D);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #f26868, 0 0 30px #F2A88D;
+}
+.form-post img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%; /* ESTA PROPRIEDADE ARREDONDA A IMAGEM */
+    object-fit: cover;
+    border: 2px solid #F2A88D;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    margin-top: 10px;
+}
+
+.feed {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.feed .post {
+    width: 100%;
+    min-height: 200px;
+    background: linear-gradient(145deg, #e4e0cb, #d7d2bb);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 2px solid #d7d2bb;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    margin-bottom: 15px;
+    border-bottom: 1px solid #c5c0a8;
+    padding-bottom: 10px;
+    color: #7e7a68;
+}
+
+.titulo-post{
+    font-size: 1.0rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #5D7369;
+    border-bottom: 1px solid #c5c0a8;
+    padding-bottom: 5px;
+    align-items: center;
+}
+
+.conteudo-post{
+    font-size: 0.95rem;
+    color: #5e5a4b;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.post_headerimg{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #7e7a68;
+}
+.post-foto-user{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* --- LOGIN / CADASTRO --- */
+#login, #cadastro {
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #F2EFDF;
+    padding: 20px;
+}
+
+.login-container, .cadastro-container {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    background: linear-gradient(145deg, #e4e0cb, #d7d2bb);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    min-height: 500px;
+}
+
+.form-section {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 400px;
+}
+
+.image-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    min-width: 350px;
+}
+
+.image-section img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+#login .form-login, 
+#cadastro .form-cadastro {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+#login .form-login h2,
+#cadastro .form-cadastro h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 2.2rem;
+    color: #5D7369;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+#login .form-login input,
+#cadastro .form-cadastro input {
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #eec9d6;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 350px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+#login .form-login input:focus,
+#cadastro .form-cadastro input:focus {
+    border-color: #f26868;
+    box-shadow: 0 0 12px #F2A88D;
+    background: white;
+}
+
+#login .form-login button,
+#cadastro .form-cadastro button {
+    background: linear-gradient(135deg, #f26868, #F2A88D);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 350px;
+    margin-top: 15px;
+}
+
+#login .form-login button:hover,
+#cadastro .form-cadastro button:hover {
+    background: linear-gradient(135deg, #F2A88D, #f26868);
+    transform: scale(1.02);
+    box-shadow: 0 0 15px #f26868;
+}
+
+#login p,
+#cadastro p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#login p a,
+#cadastro p a {
+    color: #F23D3D;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+    font-family: 'Raleway', sans-serif;
+    font-size: 1rem;
+}
+
+#login p a:hover,
+#cadastro p a:hover {
+    color: #D91807;
+    text-decoration: underline;
+}
+
+/* --- ERRO 404 / 500 --- */
+.erro404 button {
+    background: linear-gradient(135deg, #8C0707, #be1405);
+    color: white;
+    border-radius: 50px;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: bold;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(190, 20, 5, 0.3);
+    transition: all 0.3s ease;
+    display: block;
+    margin: 20px auto 0;
+    cursor: pointer;
+}
+
+.erro404 button:hover {
+    background: linear-gradient(135deg, #be1405, #8C0707);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #be1405, 0 0 30px #8C0707;
+}
+
+.erro404 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- DASHBOARD --- */
+#dashboard {
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #f6ede6;
+}
+
+#dashboard #dados {
+    width: 100%;
+    height: 15vh;
+    min-height: 100px;
+    background: linear-gradient(135deg, #8C0707, #be1405);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(242, 217, 217);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#dashboard #dados h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 2rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+#dashboard #info {
+    width: 100%;
+    min-height: 65vh;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#dashboard #info .col-info {
+    flex: 1;
+    min-width: 300px;
+    background: linear-gradient(145deg, #D0BE96, #f0e2c4);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 2px solid #eaddbc;
+    overflow-y: auto;
+}
+
+#dashboard #info .col-info h3 {
+    font-family: 'Raleway', sans-serif;
+    color: #8C0707;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #8C0707;
+    text-align: center;
+}
+
+/* Estilo para os Posts (Padrão de Cartão) */
+#dashboard #info .col-info p {
+    background: rgba(239, 226, 216, 0.7);
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 4px solid #8C0707;
+    font-family: 'Trebuchet MS', sans-serif;
+    transition: all 0.3s ease;
+    display: flex; /* Adicionado para alinhar o botão X */
+    align-items: center; /* Adicionado para alinhar o botão X */
+}
+
+#dashboard #info .col-info p:hover {
+    background: rgba(239, 234, 216, 0.9);
+    transform: translateX(5px);
+}
+
+/* --- AJUSTES PARA A TABELA DE USUÁRIOS (PADRÃO "POSTS") --- */
+
+#dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#dashboard table th,
+#dashboard table td {
+    padding: 8px 5px;
+    border-bottom: 1px solid #d0c9b4; /* Linha de separação sutil */
+    text-align: left;
+    font-size: 0.85rem;
+    vertical-align: middle;
+}
+
+#dashboard table th {
+    background-color: #e5d8bc; /* Fundo sutil para o cabeçalho, seguindo o tema */
+    color: #8C0707;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Ajuste de largura para a coluna de Ações para evitar sobreposição */
+#dashboard table td:first-child { 
+    width: 200px; /* Aumentado para acomodar os botões */
+    min-width: 200px; 
+    white-space: normal;
+}
+
+/* Estilo para todos os links de ação na tabela (para parecerem botões) */
+#dashboard table a {
+    display: inline-block; /* Crucial para parecer um botão com padding/margin */
+    padding: 4px 6px;
+    margin-bottom: 5px; /* Mais espaço entre os botões */
+    margin-right: 5px; /* Espaço entre ações na mesma linha */
+    font-size: 11px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2); /* Sombra mais visível */
+    line-height: 1.2;
+}
+
+/* Cores específicas para os botões de Ação na Tabela (Aplicando o gradiente do tema) */
+.excluir {
+    background: linear-gradient(135deg, #D91807, #be1405); /* Vermelho Brilhante para Dark */
+    color: white !important;
+}
+
+.resetar-senha {
+    background: linear-gradient(135deg, #be1405, #8C0707); /* Vermelho Médio para Vinho */
+    color: white !important;
+}
+
+.banir {
+    background: linear-gradient(135deg, #8C0707, #be1405); /* Vinho/Vermelho Escuro Principal */
+    color: white !important;
+}
+
+/* Efeito Hover nos novos links de ação da tabela */
+#dashboard table a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 8px rgba(140, 7, 7, 0.7);
+    opacity: 1;
+}
+
+/* REMOVIDO: A tag 'a' já está estilizada. */
+#dashboard #info .col-info button,
+#dashboard table a button {
+    display: none;
+}
+
+
+/* === BOTÕES DE AÇÃO GERAIS (MANTIDO O ESTILO ORIGINAL PARA OUTROS LUGARES) === */
+/* Restaurando o estilo do botão X no post */
+#dashboard #info .col-info p a .excluir {
+    background: linear-gradient(135deg, #D91807, #be1405);
+    color: white;
+    border: none;
+    border-radius: 50%; /* Fazendo o X ser redondo */
+    padding: 5px 8px; /* Ajuste o padding para o X */
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: inline-block; /* Garante que ele seja um botão em P */
+}
+
+#dashboard #info .col-info button:hover,
+#dashboard table a button:hover {
+    background: linear-gradient(135deg, #be1405, #8C0707);
+    box-shadow: 0 0 8px rgba(190, 20, 5, 0.6);
+}
+
+
+/* --- SCROLL invisível nas colunas --- */
+#dashboard #info .col-info::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+}
+#dashboard #info .col-info {
+    scrollbar-width: none;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    #dashboard #info {
+        flex-direction: column;
+    }
+    #dashboard #info .col-info {
+        min-width: 100%;
+    }
+    #dashboard #dados h2 {
+        font-size: 1.5rem;
+    }
+    
+    /* Responsividade para Login/Cadastro */
+    .login-container, .cadastro-container {
+        flex-direction: column;
+        width: 95%;
+    }
+    
+    .form-section, .image-section {
+        min-width: 100%;
+        padding: 30px;
+    }
+    
+    .image-section {
+        order: -1;
+        min-height: 200px;
+    }
+    
+    .image-section img {
+        max-width: 200px;
+    }
+}
+
+/* --- PERFIL --- */
+.perfil {
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: #F2EFDF;
+}
+
+.perfil .foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #F2A88D;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+}
+
+.perfil h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 2.2rem;
+    color: #5D7369;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.perfil hr {
+    width: 80%;
+    max-width: 400px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #F2A88D, transparent);
+    border: none;
+    margin: 20px 0;
+}
+
+.perfil h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.5rem;
+    color: #8C0707;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.perfil form {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px;
+    background: linear-gradient(145deg, #e4e0cb, #d7d2bb);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid #d7d2bb;
+}
+
+.perfil form label {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    color: #5D7369;
+    margin-bottom: 5px;
+}
+
+.perfil form input[type="text"],
+.perfil form input[type="file"] {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #F2A88D;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+    font-family: 'Raleway', sans-serif;
+}
+
+.perfil form input[type="text"]:focus {
+    border-color: #f26868;
+    box-shadow: 0 0 8px #F2A88D;
+    background: white;
+}
+
+.perfil form input[type="file"] {
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+.perfil form button {
+    background: linear-gradient(135deg, #F2A88D, #f26868);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.perfil form button[type="submit"] {
+    background: linear-gradient(135deg, #f26868, #F2A88D);
+}
+
+.perfil form button[type="button"] {
+    background: linear-gradient(135deg, #F2A88D, #f26868);
+}
+
+.perfil form button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #F2A88D;
+}
+
+.perfil form button[type="submit"]:hover {
+    box-shadow: 0 0 15px #F2A88D;
+}
+
+/* Responsividade para Perfil */
+@media (max-width: 768px) {
+    .perfil {
+        padding: 20px 15px;
+    }
+    
+    .perfil .foto-perfil {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .perfil h2 {
+        font-size: 1.8rem;
+    }
+    
+    .perfil h3 {
+        font-size: 1.3rem;
+    }
+    
+    .perfil form {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil .foto-perfil {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .perfil h2 {
+        font-size: 1.5rem;
+    }
+    
+    .perfil form {
+        padding: 15px;
+    }
+}
+
+/* Adicionado no style.css para garantir a cor customizada do botão Salvar Alterações no perfil */
+.perfil form-post button[type="submit"] {
+    /* Cor que está no seu perfil.html */
+    background: linear-gradient(135deg, #5D7369, #91a89d); 
+}
+
+.perfil form-post button[type="submit"]:hover {
+    /* Hover customizado */
+    box-shadow: 0 0 15px rgba(93, 115, 105, 0.6);
+}
+
+/* --- ESTILOS PARA CONTEÚDO DAS COLUNAS LATERAIS (col-esquerda e col-direita) --- */
+
+.col-esquerda, .col-direita {
+    /* Mantém o estilo base definido anteriormente (width, min-height, background, border-radius) */
+    padding: 20px; /* Adiciona espaço interno para o conteúdo */
+    gap: 25px; /* Espaço entre os elementos de seção */
+    display: flex; /* Define como flex container para organizar as seções verticalmente */
+    flex-direction: column;
+    height: 85vh; 
+    overflow-y: auto; 
+    -ms-overflow-style: none;  
+    scrollbar-width: none;
+    width: 25%;
+    min-width: 100px;
+    min-height: 79vh;
+    background: linear-gradient(145deg, #e4e0cb, #d7d2bb);
+}
+
+/* Estilo para Títulos de Seção (Ex: Categorias, Posts Recentes) */
+.coluna-titulo {
+    font-family: 'Raleway', cursive; /* Usa a fonte do logo para destaque */
+    font-size: 1.6rem;
+    color: #5D7369; /* Cor Vinho/Vermelho Escuro Principal */
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #c5c0a8; /* Linha de separação Dourada */
+    text-align: center;
+}
+
+/* Estilo para Listas (Ex: Categorias) */
+.coluna-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.coluna-lista li {
+    margin-bottom: 10px;
+}
+
+.coluna-lista li a {
+    text-decoration: none;
+    color: #5D7369; /* Cor do Tema */
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: block; /* Ocupa a largura toda para o hover */
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.coluna-lista li a:hover {
+    color: #D91807; /* Vermelho Brilhante no hover */
+    background-color: rgba(242, 168, 141, 0.1); /* Um toque de cor de destaque */
+    transform: translateX(5px);
+}
+
+/* Estilo Específico para a Seção "Sobre o Blog" */
+.sobre-blog-info {
+    text-align: center;
+}
+
+.sobre-blog-info p {
+    color: #5D7369;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.sobre-blog-info img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 10px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ESTILOS PARA COLUNA DIREITA: MENU DE RECEITAS E IMAGENS --- */
+
+/* Estilo para a grade/lista de receitas destacadas */
+.menu-receitas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilo para cada item de receita (box) */
+.receita-item {
+    text-decoration: none; /* Remove sublinhado do link */
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.receita-item:hover {
+    transform: translateY(-3px); /* Efeito de elevação */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.receita-item img {
+    width: 100%;
+    height: 120px; /* Altura fixa para as imagens */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.receita-item:hover img {
+    transform: scale(1.08); /* Efeito de zoom sutil no hover */
+}
+
+/* Camada escura/gradiente sobre a imagem para destacar o texto */
+.receita-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    /* Gradiente para escurecer a base da imagem */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); 
+}
+
+.receita-overlay h4 {
+    margin: 0;
+    color: #F2EFDF; /* Cor Creme/Branco */
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    text-align: left;
+}
+
+/* --- FOOTER SIMPLES COM REDES SOCIAIS --- */
+footer {
+    width: 100%;
+    background-color: #AABFA4;
+    color: #F2EFDF; /* Creme */
+    height: 5vh; 
+    min-height: 40px;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 0 20px;
+}
+
+.footer-simple-content {
+    width: 100%;
+    max-width: 1200px; /* Limita a largura do conteúdo interno */
+    display: flex;
+    /* CHAVE: Afasta o texto dos ícones, colocando-os nas extremidades */
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.footer-simple-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(242, 239, 223, 0.9);
+}
+
+.social-icons-footer {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons-footer a {
+    color: #F2EFDF; /* Cor do ícone */
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.social-icons-footer a:hover {
+    color: #F2A88D; /* Cor de destaque Pêssego no hover */
+}
